@@ -29,7 +29,7 @@ namespace DandyDino.Modulate
 
             int height = 35;
 
-            int multiplier = 6;
+            int multiplier = 7;
 
 
             if (DDElements.Assets.IsSelectedMonoBehaviour() || DDElements.Assets.IsSelectedScriptableObject())
@@ -132,6 +132,12 @@ namespace DandyDino.Modulate
                             Close();
                             Module module = GameInspector.GetModuleInParentDirectories(_currentPath);
                             CodeCreatorEditorWindow.OpenPopup(DDElements.Icons.View(), TemplateType.View, _currentPath, className: $"{module.ModuleName}View");
+                        });
+                        
+                        DDElements.Templates.LeadingIconAndButton(DDElements.Icons.CogWheel(), "Create Factory", _hoverColor, () =>
+                        {
+                            Close();
+                            CodeCreatorEditorWindow.OpenPopup(DDElements.Icons.CogWheel(), TemplateType.Factory, _currentPath, className: "NewFactory");
                         });
                         
                         DDElements.Templates.LeadingIconAndButton(DDElements.Icons.DependencyInjection(), "Create Scene Scope", _hoverColor, () =>

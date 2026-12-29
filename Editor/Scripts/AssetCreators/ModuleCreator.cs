@@ -64,6 +64,7 @@ namespace DandyDino.Modulate
             AssetCreationUtils.CreateAssemblyDefinition(editorFolder, $"{assemblyDefinitionName}.{StringLibrary.EDITOR}", assemblyDefinitionName,
                 references: new []{StringLibrary.ASSEMBLY_DEFINITION_EDITOR, assemblyDefinitionName, StringLibrary.ELEMENTS_ASSEMBLY_DEFINITION}, includePlatforms: new []{"Editor"});
             
+           assemblies.Add(assemblyDefinitionName);
            assemblies.Add( StringLibrary.UNITY_EDITOR_TEST_RUNNER);
            assemblies.Add(StringLibrary.UNITY_ENGINE_TEST_RUNNER);
                 
@@ -88,6 +89,13 @@ namespace DandyDino.Modulate
             });
 
             string nameSpace = $"{GameInspector.GetGame().GameName}.{moduleName}";
+            
+            new ClassGenerator()
+            {
+                newNamespace = nameSpace,
+                name = moduleName,
+                type = moduleName
+            }.GenerateClass(TemplateType.AssemblyInfo, scriptsFolder, "AssemblyInfo", false);
             
             new ClassGenerator()
             {

@@ -1,0 +1,9 @@
+using System.Runtime.CompilerServices;
+using UnityEngine.Scripting;
+
+[assembly: InternalsVisibleTo("#Namespace#.Editor")]
+[assembly: InternalsVisibleTo("#Namespace#.Tests.Editor")]
+[assembly: InternalsVisibleTo("#Namespace#.Tests.Runtime")]
+
+// Nothing references an internal manager directly, so tell the linker to look inside this assembly
+[assembly: AlwaysLinkAssembly]
