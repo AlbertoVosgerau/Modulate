@@ -17,6 +17,14 @@ namespace DandyDino.Modulate
         private DisposableBag _disposable;
         private IManager[] _managersArray;
 
+        // Statics survive between plays when domain reload is off
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            _isInitialized = false;
+            _main = null;
+        }
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         internal static void Init()
         {

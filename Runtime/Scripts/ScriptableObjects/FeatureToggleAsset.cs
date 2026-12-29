@@ -7,12 +7,13 @@ namespace DandyDino.Modulate
 {
     public class FeatureToggleAsset : ScriptableObject
     {
-        private List<IManager> _managers;
+        private List<Type> _managerTypes = new();
         
         [SerializeField] private List<string> _knownManagers = new();
         [SerializeField] private List<string> _disabledManagers = new();
 
-        public List<IManager> Managers => _managers;
+        // Types only: the DI container is what creates the managers
+        public List<Type> ManagerTypes => _managerTypes;
 
         public bool IsEnabled(Type type) => !_disabledManagers.Contains(type.FullName);
 
@@ -29,29 +30,21 @@ namespace DandyDino.Modulate
             }
         }
 
-        public List<IManager> Refresh()
+        public List<Type> Refresh()
         {
-            List<Type> managerTypes = ReflectionUtility.GetAllManagerTypes().ToList();
+            _managerTypes = ReflectionUtility.GetAllManagerTypes().ToList();
 
-            _managers ??= new List<IManager>();
             _knownManagers ??= new List<string>();
             _disabledManagers ??= new List<string>();
 
-            HashSet<string> validNames = new HashSet<string>(managerTypes.Select(t => t.FullName));
+            HashSet<string> validNames = new HashSet<string>(_managerTypes.Select(t => t.FullName));
             
-            _managers.RemoveAll(m => m == null || !validNames.Contains(m.GetType().FullName));
             _knownManagers.RemoveAll(n => !validNames.Contains(n));
             _disabledManagers.RemoveAll(n => !validNames.Contains(n));
 
-            foreach (Type type in managerTypes)
+            foreach (Type type in _managerTypes)
             {
                 string name = type.FullName;
-                
-                bool hasInstance = _managers.Exists(m => m != null && m.GetType() == type);
-                if (!hasInstance)
-                {
-                    _managers.Add((IManager)Activator.CreateInstance(type));
-                }
                 
                 if (!_knownManagers.Contains(name))
                 {
@@ -59,7 +52,7 @@ namespace DandyDino.Modulate
                 }
             }
 
-            return _managers;
+            return _managerTypes;
         }
     }
 }

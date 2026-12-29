@@ -29,8 +29,8 @@ namespace DandyDino.Modulate
 
         public override void OnInspectorGUI()
         {
-            List<IManager> managers = _target.Managers;
-            if (managers == null)
+            List<System.Type> managerTypes = _target.ManagerTypes;
+            if (managerTypes == null)
             {
                 return;
             }
@@ -55,12 +55,9 @@ namespace DandyDino.Modulate
                         DDElements.Rendering.Line();
                         DDElements.Layout.Space(10);
                 
-                        for (int i = 0; i < managers.Count; i++)
+                        for (int i = 0; i < managerTypes.Count; i++)
                         {
-                            IManager manager = managers[i];
-                            if (manager == null) continue;
-                
-                            System.Type managerType = manager.GetType();
+                            System.Type managerType = managerTypes[i];
                             string managerName = managerType.Name;
                             bool isEnabled = _target.IsEnabled(managerType);
                 

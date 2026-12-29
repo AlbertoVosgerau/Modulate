@@ -9,13 +9,13 @@ namespace DandyDino.Modulate
     [Serializable]
     public abstract class BaseManager<TView> : IManager where TView : IView
     {
-        private TView View => _views.Count > 0 ? _views[0] : default;
+        protected TView View => _views.Count > 0 ? _views[0] : default;
         public Type ViewType => typeof(TView);
         protected readonly List<TView> _views = new();
 
         public bool IsSingleton { get; }
 
-        private DisposableBag _disposable;
+        protected DisposableBag _disposable;
 
         protected BaseManager()
         {
@@ -52,7 +52,7 @@ namespace DandyDino.Modulate
         public virtual void Dispose() => _disposable.Dispose();
 
         public virtual void Start() { }
-        public void PreUpdate() { }
+        public virtual void PreUpdate() { }
 
         public virtual void Update() { }
         public virtual void LateUpdate() { }
