@@ -22,11 +22,8 @@ namespace DandyDino.Modulate
 
         private void RegisterAllManagers(ContainerBuilder containerBuilder)
         {
-            foreach (IManager manager in _featureToggleAsset.Managers)
+            foreach (Type concreteType in _featureToggleAsset.ManagerTypes)
             {
-                if (manager == null) continue;
-
-                Type concreteType = manager.GetType();
                 if (!_featureToggleAsset.IsEnabled(concreteType))
                 {
                     continue;
@@ -41,10 +38,9 @@ namespace DandyDino.Modulate
             }
         }
 
-        public List<IManager> Refresh()
+        public List<Type> Refresh()
         {
-            _featureToggleAsset.Refresh();
-            return _featureToggleAsset.Managers;
+            return _featureToggleAsset.Refresh();
         }
     }
 }
