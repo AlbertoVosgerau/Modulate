@@ -80,6 +80,24 @@ namespace DandyDino.Modulate
         
         public static IEnumerable<Type> GetAllManagerTypes()
         {
+            return GetAllConcreteTypes(typeof(IManager));
+        }
+
+        public static IEnumerable<Type> GetAllFactoryTypes()
+        {
+            return GetAllConcreteTypes(typeof(IFactory));
+        }
+
+        /// <summary>The interfaces a manager or factory can be injected by.</summary>
+        public static List<Type> GetContracts(Type type)
+        {
+            return type.GetInterfaces()
+                .Where(contract => contract != typeof(IManager) && contract != typeof(IFactory) && contract != typeof(IDisposable))
+                .ToList();
+        }
+
+        private static IEnumerable<Type> GetAllConcreteTypes(Type contract)
+        {
             foreach (Assembly assembly in AppDomain.CurrentDomain.GetAssemblies())
             {
                 Type[] types;
@@ -98,17 +116,12 @@ namespace DandyDino.Modulate
                     if (type.IsAbstract || type.IsInterface) continue;
                     if (type.IsGenericTypeDefinition) continue;
 
-                    if (ImplementsIManager(type))
+                    if (contract.IsAssignableFrom(type) && !typeof(Object).IsAssignableFrom(type))
                     {
                         yield return type;
                     }
                 }
             }
-        }
-        
-        private static bool ImplementsIManager(Type type)
-        {
-            return typeof(IManager).IsAssignableFrom(type);
         }
     }
 }

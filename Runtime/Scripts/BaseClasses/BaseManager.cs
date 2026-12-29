@@ -14,12 +14,15 @@ namespace DandyDino.Modulate
         protected readonly List<TView> _views = new();
 
         public bool IsSingleton { get; }
+        public int Order { get; }
 
         protected DisposableBag _disposable;
 
         protected BaseManager()
         {
-            IsSingleton = GetType().GetCustomAttribute<ManagerAttribute>()?.IsSingleton ?? true;
+            ManagerAttribute attribute = GetType().GetCustomAttribute<ManagerAttribute>();
+            IsSingleton = attribute?.IsSingleton ?? true;
+            Order = attribute?.Order ?? 0;
 
             EventBus<RegisterViewEvt>.AsObservable()
                 .Subscribe(OnRegisterView)
@@ -51,6 +54,10 @@ namespace DandyDino.Modulate
 
         public virtual void Dispose() => _disposable.Dispose();
 
+        /// <summary>Set this manager up here. Dependencies are injected, but other managers may not be ready yet.</summary>
+        public virtual void Awake() { }
+
+        /// <summary>Every manager has finished Awake, so it's safe to call them and raise events.</summary>
         public virtual void Start() { }
         public virtual void PreUpdate() { }
 

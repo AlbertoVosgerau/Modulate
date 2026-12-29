@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using R3;
 using Reflex.Attributes;
 using UnityEngine;
@@ -42,9 +43,14 @@ namespace DandyDino.Modulate
         {
             if (_managers == null) return;
             
-            _managersArray = System.Linq.Enumerable.ToArray(_managers);
+            _managersArray = _managers.OrderBy(manager => manager.Order).ToArray();
             
             IManager[] arr = _managersArray;
+            for (int i = 0; i < arr.Length; i++)
+            {
+                arr[i].Awake();
+            }
+
             for (int i = 0; i < arr.Length; i++)
             {
                 arr[i].Start();

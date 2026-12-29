@@ -1,0 +1,14 @@
+using UnityEngine;
+using DandyDino.Modulate;
+
+namespace #Namespace#
+{
+    // Registered automatically. Inject it by its interface: [Inject] private IFactory<GameObject> _factory;
+    internal class #Name# : IFactory<GameObject>
+    {
+        public GameObject Create()
+        {
+            return new GameObject();
+        }
+    }
+}

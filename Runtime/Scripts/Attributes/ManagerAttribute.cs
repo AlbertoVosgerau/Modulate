@@ -7,6 +7,13 @@ namespace DandyDino.Modulate
     {
         public bool IsSingleton { get; }
         
-        public ManagerAttribute(bool isSingleton = true) => IsSingleton = isSingleton;
+        /// <summary>Lower runs first, in every step from Awake to LateUpdate.</summary>
+        public int Order { get; }
+
+        public ManagerAttribute(bool isSingleton = true, int order = 0)
+        {
+            IsSingleton = isSingleton;
+            Order = order;
+        }
     }
 }

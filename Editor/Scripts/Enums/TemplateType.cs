@@ -14,6 +14,8 @@ namespace DandyDino.Modulate
         ScriptableObject,
         EditorWindow,
         EditorTest,
-        RuntimeTest
+        RuntimeTest,
+        Factory,
+        AssemblyInfo
     }
 }

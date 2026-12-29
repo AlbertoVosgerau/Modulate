@@ -6,7 +6,7 @@ using UnityEngine.Events;
 namespace #Namespace#
 {
     [DisallowMultipleComponent]
-    public class #Name#View : BaseView
+    internal class #Name#View : BaseView
     {
     
     }

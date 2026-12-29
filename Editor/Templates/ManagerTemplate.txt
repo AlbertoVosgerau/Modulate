@@ -4,8 +4,9 @@ using DandyDino.Modulate;
 namespace #Namespace#
 {
      // If Singleton, this manager will accept a single view registration. If false, any number of views can register
-    [Manager(isSingleton:#flag#)]
-    public class #Name#Manager : BaseManager<#Name#View>
+    // Other modules reach it through events, or through an interface from Common that it implements
+    [Manager(isSingleton:#flag#, order:0)]
+    internal class #Name#Manager : BaseManager<#Name#View>
     {
     }
 }
