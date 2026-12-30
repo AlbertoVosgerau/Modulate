@@ -38,4 +38,4 @@ Installation:
 
 Install the installer package with git url:
 
-https://github.com/AlbertoVosgerau/ModulateInstaller.git#0.7.0
+https://github.com/AlbertoVosgerau/ModulateInstaller.git#0.7.1
